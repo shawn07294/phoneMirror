@@ -1,0 +1,39 @@
+name: PhoneMirror
+options:
+  bundleIdPrefix: com.phonemirror
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  PhoneMirror:
+    type: application
+    platform: macOS
+    sources:
+      - path: PhoneMirror
+        sources:
+          - Renderer.metal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.phonemirror.app
+        PRODUCT_NAME: PhoneMirror
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: PhoneMirror/Resources/Info.plist
+        CODE_SIGN_IDENTITY: "-"
+    scheme:
+      testTargets:
+        - PhoneMirrorTests
+  PhoneMirrorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/PhoneMirrorTests
+    dependencies:
+      - target: PhoneMirror
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
